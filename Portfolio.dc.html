@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" data-bg-color="#0a0e27">
+    <rect width="100" height="100" fill="#0a0e27"/>
+    <circle cx="50" cy="50" r="35" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+    <path d="M 50 30 Q 60 40 50 50 Q 40 40 50 30" fill="#8b5cf6"/>
+    <circle cx="50" cy="60" r="6" fill="#3b82f6"/>
+  </svg>
+</template>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1428 100%); color: #e8eaf6; font-family: 'Inter', sans-serif; }
+  body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(600px at 20% 30%, rgba(139, 92, 246, 0.08) 0%, transparent 80%), radial-gradient(800px at 80% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 80%); pointer-events: none; z-index: 0; }
+  ::selection { background: #8b5cf6; color: #0a0e27; }
+  a { color: #8b5cf6; text-decoration: none; }
+  @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+  @keyframes glow { 0%, 100% { text-shadow: 0 0 20px rgba(139, 92, 246, 0.5); } 50% { text-shadow: 0 0 40px rgba(139, 92, 246, 0.8); } }
+  @keyframes slideInRight { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes slideInLeft { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes shimmer { 0%, 100% { background-position: -1000px 0; } 100% { background-position: 1000px 0; } }
+  @media (max-width: 768px) { .hide-mobile { display: none !important; } }
+  @media (min-width: 769px) { .show-mobile { display: none !important; } }
+</style>
+</helmet>
+
+<div style="position: relative; z-index: 1;">
+  <nav style="{{ navStyle }}">
+    <a href="#home" onClick="{{ navClick('home') }}" style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 24px; background: linear-gradient(135deg, #8b5cf6, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -1px;">HPV</a>
+    <div class="hide-mobile" style="display: flex; gap: 32px; align-items: center;">
+      <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="7">
+        <a href="{{ item.href }}" onClick="{{ navClick(item.id) }}" style="font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: #b0b7d1; transition: all 280ms ease; position: relative;" style-hover="color: #8b5cf6;">{{ item.label }}</a>
+      </sc-for>
+    </div>
+    <button class="show-mobile" onClick="{{ toggleMenu }}" style="background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 10px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; gap: 6px; flex-direction: column;">
+      <span style="width: 20px; height: 2px; background: #8b5cf6; border-radius: 1px; transition: all 200ms;"></span>
+      <span style="width: 20px; height: 2px; background: #8b5cf6; border-radius: 1px; transition: all 200ms;"></span>
+      <span style="width: 20px; height: 2px; background: #8b5cf6; border-radius: 1px; transition: all 200ms;"></span>
+    </button>
+  </nav>
+
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="show-mobile" style="position: fixed; top: 70px; left: 0; right: 0; z-index: 98; background: linear-gradient(135deg, rgba(26, 31, 58, 0.95), rgba(15, 20, 40, 0.95)); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(139, 92, 246, 0.2); display: flex; flex-direction: column; padding: 16px 24px;">
+      <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="7">
+        <a href="{{ item.href }}" onClick="{{ navClick(item.id) }}" style="padding: 14px 0; font-size: 14px; font-weight: 600; color: #d0d5e8; border-bottom: 1px solid rgba(139, 92, 246, 0.1);">{{ item.label }}</a>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <!-- HERO -->
+  <section id="home" style="min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 24px 80px; position: relative;">
+    <div style="{{ heroStyle }};">
+      <div style="font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; background: linear-gradient(135deg, #8b5cf6, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 24px;">Creative Developer & Builder</div>
+      <h1 style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(48px, 10vw, 140px); line-height: 1; margin: 0; letter-spacing: -2px; background: linear-gradient(135deg, #e8eaf6 0%, #8b5cf6 50%, #3b82f6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: glow 3s ease-in-out infinite;">Harshithaa<br/>Prabu Venkatesh</h1>
+      <p style="font-size: 18px; line-height: 1.7; color: #b0b7d1; max-width: 600px; margin: 28px auto 0; font-weight: 300; letter-spacing: 0.5px;">I embed with customers to turn ambiguous problems into shipped solutions — building and deploying Python, SQL, API, and LLM-powered tools directly into their workflows.</p>
+    </div>
+    <div style="{{ scrollCueStyle }}; margin-top: 64px; display: flex; flex-direction: column; align-items: center; gap: 12px; cursor: pointer;" onClick="{{ navClick('projects') }}">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #8b5cf6;">Explore work</span>
+      <div style="width: 2px; height: 40px; background: linear-gradient(180deg, #8b5cf6, transparent); animation: slideDown 2s ease-in-out infinite;"></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" style="max-width: 1280px; margin: 0 auto; padding: 100px 24px;">
+    <div style="margin-bottom: 48px;">
+      <h2 style="font-family: 'Syne', sans-serif; font-size: 48px; font-weight: 800; margin: 0; line-height: 1.1; letter-spacing: -1px; background: linear-gradient(135deg, #e8eaf6 0%, #8b5cf6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Featured Projects</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px;">
+      <sc-for list="{{ projects }}" as="proj" hint-placeholder-count="2">
+        <button data-proj-name="{{ proj.name }}" style="cursor: pointer; border: none; padding: 0; background: none; border-radius: 24px; overflow: hidden; position: relative; aspect-ratio: 4/5; background: linear-gradient(135deg, {{ proj.gradientStart }}, {{ proj.gradientEnd }}); border: 1.5px solid rgba(255, 255, 255, 0.15); backdrop-filter: blur(20px); transition: all 380ms cubic-bezier(0.34, 1.56, 0.64, 1); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; text-align: center; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2); font-family: inherit;" style-hover="transform: translateY(-16px) scale(1.02); box-shadow: 0 40px 80px rgba(139, 92, 246, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3); border-color: rgba(139, 92, 246, 0.5);">
+          <div style="font-size: 64px; margin-bottom: 20px; animation: float 3s ease-in-out infinite; opacity: 0.95; pointer-events: none;">{{ proj.icon }}</div>
+          <div style="font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); margin-bottom: 8px; pointer-events: none;">{{ proj.subtitle }}</div>
+          <h3 style="margin: 0; font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700; color: #ffffff; line-height: 1.2; letter-spacing: -1px; pointer-events: none;">{{ proj.name }}</h3>
+          <sc-if value="{{ proj.status }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top: 16px; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); padding: 7px 14px; border-radius: 50px; border: 1px solid rgba(139, 92, 246, 0.4); pointer-events: none;">{{ proj.status }}</div>
+          </sc-if>
+        </button>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" style="max-width: 1280px; margin: 0 auto; padding: 100px 24px;">
+    <div style="margin-bottom: 48px;">
+      <h2 style="font-family: 'Syne', sans-serif; font-size: 48px; font-weight: 800; margin: 0; line-height: 1.1; letter-spacing: -1px; background: linear-gradient(135deg, #e8eaf6 0%, #8b5cf6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Skills &amp; Tools</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px;">
+      <sc-for list="{{ skillGroups }}" as="grp" hint-placeholder-count="4">
+        <div style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(59, 130, 246, 0.08)); border: 2px solid rgba(139, 92, 246, 0.35); border-radius: 24px; padding: 40px; transition: all 380ms cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; overflow: hidden; backdrop-filter: blur(30px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 32px rgba(139, 92, 246, 0.12);" style-hover="transform: translateY(-12px) scale(1.02); border-color: rgba(139, 92, 246, 0.7); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 30px 60px rgba(139, 92, 246, 0.25);">
+          <div style="position: absolute; top: -60px; right: -60px; width: 180px; height: 180px; border-radius: 50%; background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(59, 130, 246, 0.15)); opacity: 0.4; transition: all 400ms ease;" style-hover="transform: scale(1.3) translate(-20px, 20px); opacity: 0.6;"></div>
+          <div style="position: absolute; bottom: -40px; left: -40px; width: 140px; height: 140px; border-radius: 50%; background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), transparent); opacity: 0.3;"></div>
+          <div style="position: relative; z-index: 2;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+              <div style="width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, #8b5cf6, #3b82f6); box-shadow: 0 0 16px rgba(139, 92, 246, 0.6);"></div>
+              <h3 style="font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; margin: 0; color: #e8eaf6; letter-spacing: -0.8px;">{{ grp.title }}</h3>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; position: relative;">
+              <sc-for list="{{ grp.tags }}" as="tag" hint-placeholder-count="8">
+                <span style="font-size: 13px; font-weight: 700; padding: 10px 18px; border-radius: 14px; background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(59, 130, 246, 0.15)); color: #d0e4ff; border: 1.5px solid rgba(139, 92, 246, 0.4); transition: all 260ms cubic-bezier(0.34, 1.56, 0.64, 1); cursor: default; text-shadow: 0 0 8px rgba(139, 92, 246, 0.3); letter-spacing: 0.3px;" style-hover="background: linear-gradient(135deg, rgba(139, 92, 246, 0.4), rgba(59, 130, 246, 0.25)); transform: translateY(-4px) scale(1.08); border-color: rgba(139, 92, 246, 0.7); box-shadow: 0 8px 24px rgba(139, 92, 246, 0.25);">{{ tag }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section id="awards" style="max-width: 1280px; margin: 0 auto; padding: 100px 24px;">
+    <h2 style="font-family: 'Syne', sans-serif; font-size: clamp(40px, 6vw, 64px); font-weight: 800; margin: 0 0 60px; line-height: 1.1; letter-spacing: -1px; background: linear-gradient(135deg, #e8eaf6 0%, #8b5cf6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Awards & Recognition</h2>
+    <div style="display: flex; flex-direction: column; gap: 48px;">
+      <div style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(59, 130, 246, 0.08)); border: 2px solid rgba(139, 92, 246, 0.4); border-radius: 28px; padding: 48px; transition: all 380ms cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; overflow: hidden; backdrop-filter: blur(30px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 32px rgba(139, 92, 246, 0.15);" style-hover="transform: translateY(-8px); border-color: rgba(139, 92, 246, 0.7); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 30px 60px rgba(139, 92, 246, 0.25);">
+        <div style="position: absolute; top: -60px; right: -60px; width: 180px; height: 180px; border-radius: 50%; background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(59, 130, 246, 0.15)); opacity: 0.4;"></div>
+        <div style="position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+          <div style="display: flex; align-items: center; justify-content: center; transition: all 280ms ease;" style-hover="transform: scale(1.04);">
+            <img src="assets/utd-swg-badge.png" alt="UTD Short-Term Working Group Badge" style="width: 100%; max-width: 280px; height: auto; border-radius: 16px; box-shadow: 0 16px 48px rgba(139, 92, 246, 0.25);"/>
+          </div>
+          <div>
+            <h3 style="font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; margin: 0 0 16px; color: #e8eaf6; letter-spacing: -0.5px;">UTD Living-Learning Innovation</h3>
+            <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.8; color: #b0b7d1; font-weight: 300;">Earned badge for participating in UTD's Living-Learning Innovation initiative, exploring how intentional spaces shape collaboration and innovation. Contributed ideas toward building future-ready learning communities focused on startups, design, and community building.</p>
+            <div style="padding-top: 20px; border-top: 1px solid rgba(139, 92, 246, 0.2);">
+              <p style="margin: 0; font-size: 13px; color: #8b5cf6; font-weight: 700; letter-spacing: 0.5px;">Mentors: Carol Marcus-Rehtmeyer, Michelle Rook Jones</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="background: linear-gradient(135deg, rgba(220, 38, 38, 0.15), rgba(139, 92, 246, 0.08)); border: 2px solid rgba(220, 38, 38, 0.35); border-radius: 28px; padding: 48px; transition: all 380ms cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; overflow: hidden; backdrop-filter: blur(30px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 32px rgba(220, 38, 38, 0.12);" style-hover="transform: translateY(-8px); border-color: rgba(220, 38, 38, 0.7); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 30px 60px rgba(220, 38, 38, 0.25);">
+        <div style="position: absolute; top: -60px; right: -60px; width: 180px; height: 180px; border-radius: 50%; background: linear-gradient(135deg, rgba(220, 38, 38, 0.25), rgba(139, 92, 246, 0.15)); opacity: 0.4;"></div>
+        <div style="position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+          <div style="display: flex; align-items: center; justify-content: center; transition: all 280ms ease;" style-hover="transform: scale(1.04);">
+            <img src="assets/bravo-award.png" alt="Bravo Award - XDI Project Story Telling Contest" style="width: 100%; max-width: 320px; height: auto; border-radius: 16px; box-shadow: 0 16px 48px rgba(220, 38, 38, 0.25);"/>
+          </div>
+          <div>
+            <h3 style="font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; margin: 0 0 16px; color: #e8eaf6; letter-spacing: -0.5px;">Bravo Award</h3>
+            <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.8; color: #b0b7d1; font-weight: 300;">Received Bravo award for securing top 5 placement in XDI Project Story Telling Contest. Recognized for inspiring self and others through impactful project narratives and innovative storytelling approach.</p>
+            <div style="padding-top: 20px; border-top: 1px solid rgba(220, 38, 38, 0.2);">
+              <p style="margin: 0; font-size: 13px; color: #ef4444; font-weight: 700; letter-spacing: 0.5px;">Approver: Sudarshan Srinath</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(139, 92, 246, 0.08)); border: 2px solid rgba(16, 185, 129, 0.35); border-radius: 28px; padding: 48px; transition: all 380ms cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; overflow: hidden; backdrop-filter: blur(30px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 32px rgba(16, 185, 129, 0.12);" style-hover="transform: translateY(-8px); border-color: rgba(16, 185, 129, 0.7); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 30px 60px rgba(16, 185, 129, 0.25);">
+        <div style="position: absolute; top: -60px; right: -60px; width: 180px; height: 180px; border-radius: 50%; background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(139, 92, 246, 0.15)); opacity: 0.4;"></div>
+        <div style="position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+          <div style="display: flex; align-items: center; justify-content: center; transition: all 280ms ease;" style-hover="transform: scale(1.04);">
+            <img src="assets/made-difference-award.png" alt="Made a Difference Award - FITFest 2023" style="width: 100%; max-width: 320px; height: auto; border-radius: 16px; box-shadow: 0 16px 48px rgba(16, 185, 129, 0.25);"/>
+          </div>
+          <div>
+            <h3 style="font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; margin: 0 0 16px; color: #e8eaf6; letter-spacing: -0.5px;">Made a Difference Award</h3>
+            <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.8; color: #b0b7d1; font-weight: 300;">Recognized for organizing and making FITFEST'23 a success through hard work and collaborative #makeithappen attitude. Honored for contributing to an impactful community event.</p>
+            <div style="padding-top: 20px; border-top: 1px solid rgba(16, 185, 129, 0.2);">
+              <p style="margin: 0; font-size: 13px; color: #10b981; font-weight: 700; letter-spacing: 0.5px;">Approver: Sruthi Valicherala Venkata</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="background: linear-gradient(135deg, rgba(217, 119, 6, 0.15), rgba(139, 92, 246, 0.08)); border: 2px solid rgba(217, 119, 6, 0.35); border-radius: 28px; padding: 48px; transition: all 380ms cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; overflow: hidden; backdrop-filter: blur(30px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 32px rgba(217, 119, 6, 0.12);" style-hover="transform: translateY(-8px); border-color: rgba(217, 119, 6, 0.7); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 30px 60px rgba(217, 119, 6, 0.25);">
+        <div style="position: absolute; top: -60px; right: -60px; width: 180px; height: 180px; border-radius: 50%; background: linear-gradient(135deg, rgba(217, 119, 6, 0.25), rgba(139, 92, 246, 0.15)); opacity: 0.4;"></div>
+        <div style="position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+          <div style="display: flex; align-items: center; justify-content: center; transition: all 280ms ease;" style-hover="transform: scale(1.04);">
+            <img src="assets/rockstar-award.png" alt="Rockstar Award - XDI Competency Development" style="width: 100%; max-width: 320px; height: auto; border-radius: 16px; box-shadow: 0 16px 48px rgba(217, 119, 6, 0.25);"/>
+          </div>
+          <div>
+            <h3 style="font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; margin: 0 0 16px; color: #e8eaf6; letter-spacing: -0.5px;">Rockstar Award</h3>
+            <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.8; color: #b0b7d1; font-weight: 300;">Recognized for outstanding contribution to XDI Competency Management and successful completion of Release 1. Honored for collaborative excellence and impactful work.</p>
+            <div style="padding-top: 20px; border-top: 1px solid rgba(217, 119, 6, 0.2);">
+              <p style="margin: 0; font-size: 13px; color: #d97706; font-weight: 700; letter-spacing: 0.5px;">Approver: Ramesh Krishnamoorthy</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLES -->
+  <section id="articles" style="max-width: 1280px; margin: 0 auto; padding: 100px 24px;">
+    <div style="margin-bottom: 48px;">
+      <h2 style="font-family: 'Syne', sans-serif; font-size: 48px; font-weight: 800; margin: 0; line-height: 1.1; letter-spacing: -1px; background: linear-gradient(135deg, #e8eaf6 0%, #8b5cf6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Writing</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+      <sc-for list="{{ articles }}" as="article" hint-placeholder-count="3">
+        <a href="{{ article.link }}" target="_blank" rel="noopener" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(59, 130, 246, 0.05)); border: 1.5px solid rgba(139, 92, 246, 0.3); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px; text-decoration: none; transition: all 320ms ease; position: relative; overflow: hidden; backdrop-filter: blur(20px);" style-hover="transform: translateY(-8px); border-color: rgba(139, 92, 246, 0.6); box-shadow: 0 20px 50px rgba(139, 92, 246, 0.15);">
+          <div style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), transparent); opacity: 0.2;"></div>
+          <div style="position: relative; z-index: 1;">
+            <h3 style="margin: 0 0 10px; font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; color: #e8eaf6; line-height: 1.3; letter-spacing: -0.5px;">{{ article.title }}</h3>
+            <p style="margin: 0; font-size: 15px; color: #b0b7d1; line-height: 1.6; font-weight: 300;">{{ article.description }}</p>
+          </div>
+          <div style="position: relative; z-index: 1; margin-top: auto; font-size: 13px; color: #8b5cf6; font-weight: 700; letter-spacing: 0.5px;">Read on {{ article.platform }} →</div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" style="max-width: 1280px; margin: 0 auto; padding: 100px 24px;">
+    <div style="margin-bottom: 48px;">
+      <h2 style="font-family: 'Syne', sans-serif; font-size: 48px; font-weight: 800; margin: 0; line-height: 1.1; letter-spacing: -1px; background: linear-gradient(135deg, #e8eaf6 0%, #8b5cf6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Experience</h2>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 48px;">
+      <sc-for list="{{ experience }}" as="job" hint-placeholder-count="2">
+        <div style="display: grid; grid-template-columns: 160px 1fr; gap: 32px; align-items: flex-start; animation: slideInLeft 600ms ease-out;">
+          <div style="font-size: 14px; font-weight: 700; color: #8b5cf6; letter-spacing: 0.5px;">{{ job.period }}</div>
+          <div>
+            <h3 style="font-family: 'Syne', sans-serif; margin: 0 0 6px; font-size: 24px; font-weight: 700; color: #e8eaf6; letter-spacing: -0.5px;">{{ job.role }}</h3>
+            <div style="font-size: 16px; color: #8b5cf6; font-weight: 600; margin-bottom: 4px;">{{ job.company }}</div>
+            <div style="font-size: 14px; color: #7a8499; margin-bottom: 16px;">{{ job.location }}</div>
+            <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px;">
+              <sc-for list="{{ job.bullets }}" as="b" hint-placeholder-count="3">
+                <li style="font-size: 15px; line-height: 1.7; color: #b0b7d1; padding-left: 20px; position: relative;">
+                  <span style="position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: linear-gradient(135deg, #8b5cf6, #3b82f6);"></span>{{ b }}
+                </li>
+              </sc-for>
+            </ul>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" style="max-width: 1280px; margin: 0 auto; padding: 100px 24px;">
+    <div style="margin-bottom: 48px;">
+      <h2 style="font-family: 'Syne', sans-serif; font-size: 48px; font-weight: 800; margin: 0; line-height: 1.1; letter-spacing: -1px; background: linear-gradient(135deg, #e8eaf6 0%, #8b5cf6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Education</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+      <sc-for list="{{ education }}" as="ed" hint-placeholder-count="2">
+        <div style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(59, 130, 246, 0.05)); border: 1.5px solid rgba(139, 92, 246, 0.3); border-radius: 20px; padding: 32px; backdrop-filter: blur(20px); transition: all 320ms ease;" style-hover="transform: translateY(-6px); border-color: rgba(139, 92, 246, 0.6); box-shadow: 0 20px 50px rgba(139, 92, 246, 0.15);">
+          <div style="font-size: 13px; font-weight: 700; color: #8b5cf6; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px;">{{ ed.period }}</div>
+          <h3 style="margin: 0 0 8px; font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; color: #e8eaf6; letter-spacing: -0.5px;">{{ ed.school }}</h3>
+          <div style="font-size: 15px; color: #b0b7d1; margin-bottom: 6px;">{{ ed.degree }}</div>
+          <div style="font-size: 14px; color: #7a8499;">{{ ed.location }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="max-width: 1280px; margin: 0 auto; padding: 100px 24px 60px;">
+    <div style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(59, 130, 246, 0.08)); border: 2px solid rgba(139, 92, 246, 0.4); border-radius: 28px; padding: 80px 48px; text-align: center; backdrop-filter: blur(30px); box-shadow: 0 8px 40px rgba(139, 92, 246, 0.15);">
+      <h2 style="font-family: 'Syne', sans-serif; font-size: clamp(40px, 6vw, 64px); font-weight: 800; margin: 0 0 20px; line-height: 1.1; letter-spacing: -1px; background: linear-gradient(135deg, #e8eaf6 0%, #8b5cf6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Let's build together.</h2>
+      <p style="font-size: 16px; color: #b0b7d1; margin: 0 0 40px; max-width: 500px; margin-left: auto; margin-right: auto; font-weight: 300; line-height: 1.8;">Open to GTM engineering, growth, and analytics roles — based in Dallas, TX, open to relocation.</p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;">
+        <sc-for list="{{ contactLinks }}" as="c" hint-placeholder-count="4">
+          <a href="{{ c.href }}" style="border: 1.5px solid rgba(139, 92, 246, 0.4); padding: 14px 28px; border-radius: 12px; font-size: 14px; font-weight: 700; color: #b0d4ff; transition: all 280ms ease; background: rgba(139, 92, 246, 0.05);" style-hover="border-color: rgba(139, 92, 246, 0.8); background: rgba(139, 92, 246, 0.15); transform: translateY(-2px);">{{ c.label }}</a>
+        </sc-for>
+      </div>
+    </div>
+    <div style="text-align: center; padding-top: 56px; font-size: 13px; color: #5a6375;">© 2026 Harshithaa Prabu Venkatesh</div>
+  </section>
+
+  <!-- PROJECT DETAIL OVERLAY -->
+  <sc-if value="{{ activeProject }}" hint-placeholder-val="{{ false }}">
+    <div style="{{ overlayBackdropStyle }}" onClick="{{ closeProject }}">
+      <div style="{{ overlayPanelStyle }}" onClick="{{ stopClick }}">
+        <button onClick="{{ closeProject }}" style="position: absolute; top: 32px; right: 32px; z-index: 2; background: rgba(26, 31, 58, 0.8); border: 1.5px solid rgba(139, 92, 246, 0.3); color: #e8eaf6; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; font-size: 24px; line-height: 1; transition: all 240ms ease; display: flex; align-items: center; justify-content: center;" style-hover="border-color: #8b5cf6; background: rgba(139, 92, 246, 0.2);">×</button>
+        <div style="width: 100%; aspect-ratio: 16/7; background: linear-gradient(135deg, #8b5cf6, #3b82f6); position: relative; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
+          <div style="font-size: 140px; opacity: 0.25;">{{ activeProject.icon }}</div>
+        </div>
+        <div style="padding: 64px;">
+          <div style="font-size: 13px; font-weight: 700; color: #8b5cf6; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px;">{{ activeProject.subtitle }}</div>
+          <h2 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 44px; margin: 0 0 28px; color: #e8eaf6; line-height: 1.2; letter-spacing: -1px;">{{ activeProject.name }}</h2>
+          <ul style="margin: 0 0 28px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; max-width: 700px;">
+            <sc-for list="{{ activeProject.bullets }}" as="b" hint-placeholder-count="3">
+              <li style="font-size: 16px; line-height: 1.8; color: #b0b7d1; padding-left: 24px; position: relative;">
+                <span style="position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: linear-gradient(135deg, #8b5cf6, #3b82f6);"></span>{{ b }}
+              </li>
+            </sc-for>
+          </ul>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <sc-for list="{{ activeProject.stack }}" as="s" hint-placeholder-count="5">
+              <span style="font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 12px; background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.1)); color: #b0d4ff; border: 1px solid rgba(139, 92, 246, 0.3);">{{ s }}</span>
+            </sc-for>
+          </div>
+          <div style="display: flex; gap: 16px; margin-top: 32px; padding-top: 32px; border-top: 1px solid rgba(139, 92, 246, 0.2);">
+            <sc-if value="{{ activeProject.link }}" hint-placeholder-val="{{ true }}">
+              <a href="{{ activeProject.link }}" target="_blank" rel="noopener noreferrer" style="flex: 1; padding: 14px 24px; background: rgba(139, 92, 246, 0.15); border: 1.5px solid rgba(139, 92, 246, 0.3); border-radius: 12px; color: #8b5cf6; text-decoration: none; text-align: center; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 240ms ease;" style-hover="background: rgba(139, 92, 246, 0.3); border-color: #8b5cf6;">View Project</a>
+            </sc-if>
+            <sc-if value="{{ activeProject.github }}" hint-placeholder-val="{{ true }}">
+              <a href="{{ activeProject.github }}" target="_blank" rel="noopener noreferrer" style="flex: 1; padding: 14px 24px; background: rgba(139, 92, 246, 0.15); border: 1.5px solid rgba(139, 92, 246, 0.3); border-radius: 12px; color: #8b5cf6; text-decoration: none; text-align: center; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 240ms ease;" style-hover="background: rgba(139, 92, 246, 0.3); border-color: #8b5cf6;">GitHub</a>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { scrolled: false, menuOpen: false, heroIn: false, visible: {}, activeProjectKey: null, overlayIn: false };
+
+  navItems = [
+    { id: 'projects', label: 'Projects', href: '#projects' },
+    { id: 'skills', label: 'Skills', href: '#skills' },
+    { id: 'awards', label: 'Awards', href: '#awards' },
+    { id: 'articles', label: 'Articles', href: '#articles' },
+    { id: 'experience', label: 'Experience', href: '#experience' },
+    { id: 'education', label: 'Education', href: '#education' },
+    { id: 'contact', label: 'Contact', href: '#contact' }
+  ];
+
+  sectionRefs = {
+    home: React.createRef(), projects: React.createRef(), skills: React.createRef(),
+    articles: React.createRef(), experience: React.createRef(), education: React.createRef(), contact: React.createRef()
+  };
+
+  experience = [
+    {
+      period: 'Feb 2022 – Apr 2024',
+      role: 'Associate Software Engineer',
+      company: 'Bosch Global Software Technologies',
+      location: 'Coimbatore, India',
+      bullets: [
+        'Automated recurring reporting, data preparation, and approval workflows using Python, SQL, Power Automate, and SharePoint, reducing manual reporting effort by 30%.',
+        'Built SQL data models and Power BI dashboards for 20,000+ employee records, improving KPI reporting accuracy by 20%.',
+        'Developed Python automation for enterprise server upgrades, reducing manual effort by ~70% and improving execution consistency.',
+        'Partnered with business stakeholders, engineering, and QA to define success criteria and convert ambiguous needs into deployable solutions.'
+      ]
+    }
+  ];
+
+  skillGroups = [
+    { title: 'GTM & Analytics', tags: ['Buyer intent', 'Lead prioritization', 'Funnel analysis', 'Segmentation', 'KPI reporting', 'Experimentation', 'Market research', 'Stakeholder discovery'] },
+    { title: 'Engineering', tags: ['Python', 'SQL', 'JavaScript', 'REST APIs', 'Web scraping', 'pandas', 'FastAPI', 'Streamlit', 'PostgreSQL', 'Git', 'GitHub Actions'] },
+    { title: 'AI & Data', tags: ['LLM APIs', 'Prompt design', 'RAG', 'PyTorch', 'Databricks', 'Spark', 'Snowflake', 'ETL/ELT', 'Power BI', 'Tableau', 'GA4'] },
+    { title: 'Workflow Tools', tags: ['Power Automate', 'SharePoint', 'Excel', 'Docker', 'AWS S3'] }
+  ];
+
+  projects = [
+    { name: 'SignalHunter', icon: '🎯', gradientStart: '#c026d3', gradientEnd: '#6366f1', subtitle: 'AI Buyer-Intent Platform', status: 'Ongoing', bullets: ['Automated signal pipeline structuring unstructured market conversations into 10+ GTM attributes — intent score, buying stage, pain point, competitor, product fit, recommended action.', 'LLM-based scoring and prioritization workflows ranking high-value opportunities with source evidence in a decision-ready dashboard.', 'Integrated external APIs and resilient data-processing logic to deliver a working live MVP.'], stack: ['Python', 'APIs', 'LLMs', 'Streamlit', 'SQL'], github: 'https://github.com/harshi606/SignalHunter' },
+    { name: 'MochiAI', icon: '🎙️', gradientStart: '#7c3aed', gradientEnd: '#3b82f6', subtitle: 'Voice-Based Wellness', status: 'Ongoing', bullets: ['Founded and built an AI wellness product from user problem through MVP, defining B2B use cases, requirements, and privacy controls.', 'Developed Flutter interfaces, backend prototypes, and MochiLLM — a domain-specific transformer with a custom tokenizer.', 'Scoped MVP to record, transcribe, screen for safety, and generate a supportive response; managed execution via acceptance-criteria tickets.'], stack: ['Flutter', 'FastAPI', 'PyTorch', 'LLMs'], github: 'https://github.com/harshi606/MochiAI' },
+    { name: 'Fuel Prediction Using Driving Behaviour', icon: '⚙️', gradientStart: '#d946ef', gradientEnd: '#0ea5e9', subtitle: 'Published Research', bullets: ['Published research applying machine learning techniques to predict fuel consumption from driving behaviour patterns.', 'Covered data preprocessing, feature engineering, model experimentation, and evaluation.'], stack: ['Python', 'Machine Learning', 'scikit-learn'], github: 'https://github.com/harshi606/Fuel-Prediction-Based-on-Driving-Behavior-using-Machine-Learning-Techniques' },
+    { name: 'PDF RAG Agent', icon: '📄', gradientStart: '#f59e0b', gradientEnd: '#8b5cf6', subtitle: 'AI Document Intelligence', bullets: ['Deployed on HuggingFace Spaces with Retrieval-Augmented Generation capabilities.', 'Enables intelligent document Q&A using advanced LLM for contextual information extraction.', 'Processes PDFs and delivers accurate responses through semantic search and reasoning.'], stack: ['Python', 'RAG', 'LLMs', 'HuggingFace'], link: 'https://huggingface.co/spaces/sweety44/pdf-RAG-AgentAI', github: 'https://huggingface.co/spaces/sweety44/pdf-RAG-AgentAI' },
+    { name: 'Searchie', icon: '🔍', gradientStart: '#f43f5e', gradientEnd: '#ec4899', subtitle: 'AI Web Search App', bullets: ['Built an intelligent search application that leverages AI to power semantic web search and result summarization.', 'Deployed live on Render for public use.'], stack: ['Python', 'FastAPI', 'LLMs', 'Web Search'], link: 'https://searchie.onrender.com/', github: 'https://github.com/harshi606/Searchie' },
+    { name: 'Data Lakehouse Pipeline', icon: '🏗️', gradientStart: '#06b6d4', gradientEnd: '#8b5cf6', subtitle: 'Production ETL', bullets: ['Built an end-to-end data engineering pipeline ingesting raw NYC Taxi trip data with PySpark transformations and cleaning.', 'Registered partitioned schemas in Hive Metastore and loaded analytics-ready data into Snowflake for business intelligence queries.'], stack: ['PySpark', 'Hive', 'Snowflake', 'Python'], github: 'https://github.com/harshi606/Lakehouse-Pipeline' },
+    { name: 'Movie Dialogue Generator', icon: '🎬', gradientStart: '#f97316', gradientEnd: '#f59e0b', subtitle: 'LSTM Text Generation', bullets: ['Built a character-level text generator using LSTM trained on 225K+ sequences from Cornell Movie Corpus.', 'Generated realistic and coherent dialogue by learning character patterns and contextual relationships.'], stack: ['Python', 'LSTM', 'RNN', 'PyTorch'], github: 'https://github.com/harshi606/Movie-Dialogue-Generator-with-RNN' },
+    { name: 'Credit Risk Modelling', icon: '📊', gradientStart: '#3b82f6', gradientEnd: '#06b6d4', subtitle: 'ML for Finance', bullets: ['Built an end-to-end credit risk modeling pipeline using real-world financial data to assess customer default risk.', 'Applied machine learning and deep learning techniques for feature optimization and predictive accuracy.'], stack: ['Python', 'ML', 'Deep Learning', 'pandas'], github: 'https://github.com/harshi606/Credit-Risk-Modelling' },
+    { name: 'HR Analytics', icon: '👥', gradientStart: '#8b5cf6', gradientEnd: '#ec4899', subtitle: 'SQL Database Analytics', bullets: ['Designed a comprehensive relational database to analyze employee attrition, job satisfaction, commute patterns, and performance.', 'Wrote complex SQL queries to extract, aggregate, and generate actionable HR insights.'], stack: ['MySQL', 'SQL', 'Database Design', 'Analytics'], github: 'https://github.com/harshi606/HR-Database-Analytics-with-SQL' },
+    { name: 'Image Classification', icon: '🖼️', gradientStart: '#10b981', gradientEnd: '#06b6d4', subtitle: 'CNN with PyTorch', bullets: ['Built fully connected neural networks and convolutional neural networks for image classification.', 'Trained models on CIFAR-10 dataset from Kaggle with optimization and performance tuning.'], stack: ['PyTorch', 'Deep Learning', 'CNN', 'Python'], github: 'https://github.com/harshi606/Image-Classification' },
+    { name: 'Phishing Detection', icon: '🛡️', gradientStart: '#ef4444', gradientEnd: '#f97316', subtitle: 'ML Security', bullets: ['Developed a machine learning model to detect and classify phishing websites.', 'Extracted and engineered features from website characteristics and metadata.'], stack: ['Python', 'ML', 'scikit-learn', 'Security'], github: 'https://github.com/harshi606/phishing-website' },
+    { name: 'Churn Prediction Serving API', icon: '🚀', gradientStart: '#14b8a6', gradientEnd: '#3b82f6', subtitle: 'ML Production API', bullets: ['Built a production-ready serving API for churn prediction model deployment.', 'Engineered API endpoints for real-time predictions with model inference optimization.'], stack: ['Python', 'FastAPI', 'ML', 'APIs'], github: 'https://github.com/harshi606/churn-serving-api' },
+    { name: 'Churn Model Retraining Pipeline', icon: '⚙️', gradientStart: '#a855f7', gradientEnd: '#ec4899', subtitle: 'Automated ML Ops', bullets: ['Built an automated retraining pipeline that continuously updates the churn prediction model with fresh data.', 'Implemented scheduling, model versioning, and performance monitoring for production ML systems.'], stack: ['Python', 'Airflow', 'ML', 'MLOps'], github: 'https://github.com/harshi606/churn-retraining-pipeline' }
+  ];
+
+  articles = [
+    { title: 'When Your Voice Knows You\'re Not Okay (Before You Do)', description: 'Exploring how voice patterns can reveal burnout and wellness signals before conscious awareness.', platform: 'Medium', link: 'https://medium.com/@harshi2000/when-your-voice-knows-youre-not-okay-before-you-do-028c11a025b9' },
+    { title: 'Losing Myself Trying to Be Understood', description: 'Reflections on communication, authenticity, and finding your voice in complex relationships.', platform: 'Medium', link: 'https://medium.com/@harshi2000/losing-myself-trying-to-be-understood-7f163040a131' },
+    { title: 'From Naive to Unbreakable', description: 'A personal journey of growth, resilience, and reclaiming agency over my own path.', platform: 'Medium', link: 'https://medium.com/@harshi2000/from-naive-to-unbreakable-the-year-i-stopped-letting-life-happen-to-me-7e70bea50ba3' },
+    { title: 'Making Sense of Financial Reports Using GenAI', description: 'How to leverage AI tools to understand and extract insights from financial documents.', platform: 'Medium', link: 'https://medium.com/@harshi2000/making-sense-of-financial-reports-using-genai-a-practical-guide-442bfead1e63' },
+    { title: 'Cruel Reality of Body Shaming', description: 'An honest conversation about the impact and prevalence of body shaming in society.', platform: 'Medium', link: 'https://medium.com/@harshi2000/cruel-reality-of-body-shaming-a4726a178d21' },
+    { title: 'Girls Play Big in Technology', description: 'Celebrating women breaking barriers and making their mark in the tech industry.', platform: 'Medium', link: 'https://medium.com/@harshi2000/girls-play-big-in-technology' }
+  ];
+
+  education = [
+    { school: 'The University of Texas at Dallas', degree: 'M.S. Business Analytics and Artificial Intelligence, STEM', location: 'Dallas, TX', period: 'Expected Dec 2026' },
+    { school: 'Coimbatore Institute of Technology', degree: 'B.Tech Information Technology', location: 'Coimbatore, India', period: 'May 2022' }
+  ];
+
+  contactLinks = [
+    { label: 'pvh26174@gmail.com', href: 'mailto:pvh26174@gmail.com' },
+    { label: 'LinkedIn', href: 'https://linkedin.com/in/harshithaa-prabu-venkatesh-476b291a9' },
+    { label: 'GitHub', href: 'https://github.com/harshi606' },
+    { label: '+1 737 388 9829', href: 'tel:+17373889829' }
+  ];
+
+  componentDidMount() {
+    this._onScroll = () => {
+      const y = window.scrollY;
+      if ((y > 40) !== this.state.scrolled) this.setState({ scrolled: y > 40 });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    setTimeout(() => this.setState({ heroIn: true }), 150);
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-proj-name]');
+      if (btn) {
+        const projName = btn.getAttribute('data-proj-name');
+        const proj = this.projects.find(p => p.name === projName);
+        if (proj) this.openProject(proj)();
+      }
+    });
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+  }
+
+  scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY - 76;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+
+  navClick(id) {
+    return (e) => {
+      e.preventDefault();
+      this.setState({ menuOpen: false });
+      this.scrollToSection(id);
+    };
+  }
+
+  openProject(proj) {
+    return () => {
+      document.body.style.overflow = 'hidden';
+      this.setState({ activeProjectKey: proj.name });
+      requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ overlayIn: true })));
+    };
+  }
+
+  closeProject() {
+    this.setState({ overlayIn: false });
+    setTimeout(() => {
+      this.setState({ activeProjectKey: null });
+      document.body.style.overflow = '';
+    }, 320);
+  }
+
+  stopClick() {
+    return (e) => e.stopPropagation();
+  }
+
+  renderVals() {
+    const activeProject = this.state.activeProjectKey ? this.projects.find(p => p.name === this.state.activeProjectKey) : null;
+    const overlayIn = this.state.overlayIn;
+    return {
+      navItems: this.navItems,
+      sectionRefs: this.sectionRefs,
+      experience: this.experience,
+      skillGroups: this.skillGroups,
+      projects: this.projects,
+      articles: this.articles,
+      education: this.education,
+      contactLinks: this.contactLinks,
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      navClick: (id) => this.navClick(id),
+      openProject: (proj) => this.openProject(proj),
+      closeProject: () => this.closeProject(),
+      stopClick: () => this.stopClick(),
+      activeProject,
+      navStyle: `position: fixed; top: 0; left: 0; right: 0; z-index: 99; display: flex; align-items: center; justify-content: space-between; padding: ${this.state.scrolled ? '12px 40px' : '20px 40px'}; background: ${this.state.scrolled ? 'linear-gradient(135deg, rgba(26, 31, 58, 0.8), rgba(15, 20, 40, 0.8))' : 'transparent'}; backdrop-filter: ${this.state.scrolled ? 'blur(20px)' : 'none'}; border-bottom: 1px solid ${this.state.scrolled ? 'rgba(139, 92, 246, 0.2)' : 'transparent'}; transition: all 280ms ease;`,
+      heroStyle: `opacity: ${this.state.heroIn ? 1 : 0}; transform: translateY(${this.state.heroIn ? 0 : 24}px); transition: opacity 800ms ease, transform 800ms ease;`,
+      scrollCueStyle: `opacity: ${this.state.heroIn ? 1 : 0}; transition: opacity 1000ms ease 300ms;`,
+      overlayBackdropStyle: `position: fixed; inset: 0; z-index: 200; background: rgba(10, 14, 39, ${overlayIn ? 0.7 : 0}); backdrop-filter: blur(${overlayIn ? 10 : 0}px); display: flex; align-items: center; justify-content: center; padding: 32px; transition: all 320ms ease; overflow-y: auto;`,
+      overlayPanelStyle: `position: relative; width: 100%; max-width: 960px; max-height: 90vh; overflow-y: auto; background: linear-gradient(135deg, rgba(26, 31, 58, 0.9), rgba(15, 20, 40, 0.9)); border: 1.5px solid rgba(139, 92, 246, 0.3); border-radius: 28px; backdrop-filter: blur(30px); opacity: ${overlayIn ? 1 : 0}; transform: scale(${overlayIn ? 1 : 0.88}) translateY(${overlayIn ? 0 : 20}px); transition: all 320ms cubic-bezier(0.34, 1.56, 0.64, 1);`
+    };
+  }
+}
+</script>
+</body>
+</html>
